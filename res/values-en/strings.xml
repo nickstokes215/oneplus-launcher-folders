@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Folders in Drawer</string>
+    <string name="edit_folder">Folder</string>
+    <string name="xposed_description">Folders in the stock OnePlus Launcher app drawer. Tested on OnePlus Open (CPH2551), build T.R4T3.17431b1_861648_809663, launcher 15.8.24. On any other launcher version the module stays silent. The screens themselves are in Russian; English covers the module name and this description.</string>
+</resources>
