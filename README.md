@@ -197,7 +197,7 @@
 
 Исходники — каталоги `src`, `res`, `assets` и `AndroidManifest.xml`. Готового сценария Gradle в репозитории нет: модуль собирался средствами `aapt2`, `javac` и упаковки dex, с каркасом Android и заглушками LSPosed. Ключ подписи в репозиторий не входит.
 
-Готовый подписанный файл публикации: [papki-v-menyu_1.00.apk](https://github.com/nickstokes215/oneplus-launcher-folders/releases/download/1.00/papki-v-menyu_1.00.apk) (на странице [релиза 1.00](https://github.com/nickstokes215/oneplus-launcher-folders/releases/tag/1.00)). Имя латиницей, потому что страница релиза вычищает кириллицу из имени вложения. Тот же файл с русским именем [Папки-в-меню_1.00.apk](https://github.com/nickstokes215/oneplus-launcher-folders/blob/main/%D0%9F%D0%B0%D0%BF%D0%BA%D0%B8-%D0%B2-%D0%BC%D0%B5%D0%BD%D1%8E_1.00.apk) лежит и в корне репозитория.
+Готовый подписанный файл публикации: [folders1plus_1.00.apk](https://github.com/nickstokes215/oneplus-launcher-folders/releases/download/1.00/folders1plus_1.00.apk) (на странице [релиза 1.00](https://github.com/nickstokes215/oneplus-launcher-folders/releases/tag/1.00)). Имя совпадает с пакетом модуля. Тот же файл с русским именем [Папки-в-меню_1.00.apk](https://github.com/nickstokes215/oneplus-launcher-folders/blob/main/%D0%9F%D0%B0%D0%BF%D0%BA%D0%B8-%D0%B2-%D0%BC%D0%B5%D0%BD%D1%8E_1.00.apk) лежит и в корне репозитория.
 
 Внутри выложенного файла `versionName` равен `1.9.1`, служебный `versionCode` равен 11. Публикация называется 1.00, потому что это первая открытая выкладка, а не потому что пакет пересобирали под новым номером. В манифесте исходников уже стоят `1.00` и `12` — это метка следующей сборки, её ещё не подписывали и на телефоне не проверяли.
 
