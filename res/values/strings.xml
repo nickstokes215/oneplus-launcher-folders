@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Folders in Drawer</string>
+    <string name="edit_folder">Folder</string>
+    <string name="xposed_description">Folders and custom icons in the stock OnePlus Launcher drawer. Built for launcher 15.8.24: on other versions the module stays silent. The exact build number is not shown in the app itself.</string>
+</resources>

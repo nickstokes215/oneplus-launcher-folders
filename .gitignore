@@ -1,0 +1,10 @@
+# Build cache and secrets
+*.jks
+*.keystore
+*.apk
+!System Launcher [15.8.24].apk
+build/
+*.dex
+*.class
+.idea/
+.gradle/

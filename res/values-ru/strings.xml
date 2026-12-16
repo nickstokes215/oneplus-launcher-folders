@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Папки в меню</string>
+    <string name="edit_folder">Папка</string>
+    <string name="xposed_description">Папки и свои иконки в меню штатного лаунчера OnePlus. Делался под сборку лаунчера 15.8.24: на другой версии модуль просто молчит. Точный номер в самом приложении не показывается.</string>
+</resources>
