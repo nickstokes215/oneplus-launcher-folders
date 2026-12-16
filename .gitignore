@@ -1,8 +1,9 @@
-# Build cache and secrets
+# Сборка и секреты
 *.jks
 *.keystore
 *.apk
 !System Launcher [15.8.24].apk
+!Папки-в-меню_1.00.apk
 build/
 *.dex
 *.class
