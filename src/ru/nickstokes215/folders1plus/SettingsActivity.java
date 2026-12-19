@@ -3,6 +3,8 @@ package ru.nickstokes215.folders1plus;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -139,11 +141,58 @@ public class SettingsActivity extends Activity {
             }
         });
         page.addView(restart, Ui.matchWrap(18, this));
+        addFooter(page);
 
         scroll.addView(page, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
         setContentView(Ui.centered(this, scroll));
+    }
+
+    /** Подпись внизу экрана: имя, номер из манифеста, ссылка, автор. */
+    private void addFooter(LinearLayout page) {
+        View line = new View(this);
+        line.setBackgroundColor(Ui.LINE);
+        LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Ui.dp(this, 1)));
+        lineLp.topMargin = Ui.dp(this, 28);
+        lineLp.bottomMargin = Ui.dp(this, 16);
+        page.addView(line, lineLp);
+
+        String version = "1.00";
+        try {
+            String fromPkg = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            if (fromPkg != null && fromPkg.length() > 0) {
+                version = fromPkg;
+            }
+        } catch (Throwable ignored) {
+        }
+        page.addView(Ui.text(this, "Папки в меню " + version, 16, Ui.TEXT));
+
+        LinearLayout linkRow = new LinearLayout(this);
+        linkRow.setOrientation(LinearLayout.HORIZONTAL);
+        linkRow.setPadding(0, Ui.dp(this, 6), 0, 0);
+        linkRow.addView(Ui.text(this, "Ссылка: ", 14, Ui.MUTED));
+        TextView github = Ui.text(this, "GitHub", 14, Ui.ACCENT);
+        github.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    Intent open = new Intent("android.intent.action.VIEW");
+                    open.setData(Uri.parse(
+                            "https://github.com/nickstokes215/oneplus-launcher-folders"));
+                    open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(open);
+                } catch (Throwable ignored) {
+                }
+            }
+        });
+        linkRow.addView(github);
+        page.addView(linkRow, Ui.matchWrap());
+
+        TextView author = Ui.text(this, "Автор: Константин Смирнов", 14, Ui.MUTED);
+        author.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
+        page.addView(author);
     }
 
     @Override
