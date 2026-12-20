@@ -2,5 +2,5 @@
 <resources>
     <string name="app_name">Папки в меню</string>
     <string name="edit_folder">Папка</string>
-    <string name="xposed_description">Папки в меню приложений штатного лаунчера OnePlus. Проверялось на OnePlus Open (CPH2551), сборка T.R4T3.17431b1_861648_809663, лаунчер 15.8.24. На другой версии лаунчера модуль молчит. Английский — запасной язык названия и этого описания.</string>
+    <string name="xposed_description">Возможность добавлять папки в главное меню приложений на стандартном лаунчере OnePlus.</string>
 </resources>

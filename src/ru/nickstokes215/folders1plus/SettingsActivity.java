@@ -167,7 +167,7 @@ public class SettingsActivity extends Activity {
             }
         } catch (Throwable ignored) {
         }
-        page.addView(Ui.text(this, "Папки в меню " + version, 16, Ui.TEXT));
+        page.addView(Ui.text(this, "Папки в меню · " + version, 16, Ui.TEXT));
 
         LinearLayout linkRow = new LinearLayout(this);
         linkRow.setOrientation(LinearLayout.HORIZONTAL);
