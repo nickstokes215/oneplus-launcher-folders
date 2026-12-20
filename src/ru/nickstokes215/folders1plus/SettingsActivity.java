@@ -56,7 +56,7 @@ public class SettingsActivity extends Activity {
         page.addView(title);
 
         TextView sub = Ui.text(this,
-                "Папка встаёт по названию среди приложений, а не сверху только потому, что это папка.",
+                "Папка встаёт в меню по своему названию, среди обычных приложений, а не отдельной кучей сверху. Буква берётся из имени папки.",
                 14, Ui.MUTED);
         sub.setPadding(0, Ui.dp(this, 6), 0, 0);
         page.addView(sub);
@@ -66,7 +66,7 @@ public class SettingsActivity extends Activity {
 
         page.addView(Ui.label(this, "СЕТКА ВНУТРИ ПАПКИ"));
         TextView gridHelp = Ui.text(this,
-                "Авто: одно приложение в одну колонку, до 4 — две, до 9 — три, до 16 — четыре, дальше пять. У конкретной папки это можно переопределить.",
+                "Общая сетка для всех папок, если у конкретной не задана своя. Авто считает колонки по числу значков: одно приложение — одна, до четырёх — две, до девяти — три, до шестнадцати — четыре, дальше пять. Цифры 2–5 фиксируют колонки сразу для всех папок.",
                 13, Ui.MUTED);
         page.addView(gridHelp);
         columnBox = new LinearLayout(this);
@@ -90,7 +90,7 @@ public class SettingsActivity extends Activity {
 
         page.addView(Ui.label(this, "ИКОНКИ И ИМЕНА"));
         TextView iconHelp = Ui.text(this,
-                "Своя картинка для папки выбирается в её настройках. Здесь можно заменить иконку и название любого приложения: файл, весь иконпак или иконка другого установленного приложения. Название — подпись модуля, не системное меню.",
+                "Своя картинка папки задаётся в её настройках. Здесь можно заменить иконку и подпись любого приложения: файл, весь иконпак или значок другого уже установленного приложения. Новое имя видит только лаунчер, и по нему идёт алфавит. В системе, в «Недавних» и вне лаунчера остаётся прежнее.",
                 13, Ui.MUTED);
         page.addView(iconHelp);
         Button icons = Ui.button(this, "Иконки и имена", false);
@@ -107,7 +107,7 @@ public class SettingsActivity extends Activity {
 
         page.addView(Ui.label(this, "ФОН ЗА ПАПКОЙ"));
         page.addView(Ui.text(this,
-                "Заливка всего, кроме открытой карточки. Серый — как в прошлой версии. Дальше темнее.",
+                "Цвет заливки вокруг открытой карточки. Сама карточка остаётся плотной. «Нет» ничего не затемняет. Серый ближе к прежнему виду, дальше фон темнее, чёрный закрывает всё вокруг почти полностью.",
                 13, Ui.MUTED));
         scrimBox = new LinearLayout(this);
         scrimBox.setOrientation(LinearLayout.HORIZONTAL);
@@ -118,17 +118,17 @@ public class SettingsActivity extends Activity {
         page.addView(Ui.label(this, "КАК ВКЛЮЧИТЬ"));
         TextView help = Ui.text(this,
                 "1. LSPosed → Модули → включи «Папки в меню».\n"
-                        + "2. Область действия: только Системный лаунчер (com.android.launcher).\n"
+                        + "2. Область действия: только Системный лаунчер (com.android.launcher). Другие приложения модуль не трогает.\n"
                         + "3. Кнопка внизу перезапускает лаунчер от root. Можно и вручную: принудительная остановка com.android.launcher.\n\n"
-                        + "Состав и вложенные папки задаются здесь. В само меню перетаскивать пока нельзя.\n"
-                        + "Подписи «ниже» и «скрыть» меняют только имена внутри открытой папки. Имя папки в меню остаётся на месте. Заголовок открытой карточки можно поставить снизу или скрыть — это отдельно.\n"
+                        + "Состав и вложенные папки задаются здесь. В само меню перетаскивать пока нельзя: чужой тип ячейки и чужой setTag роняли лаунчер.\n"
+                        + "Подписи «ниже» и «скрыть» меняют только имена внутри открытой папки. Имя папки в меню остаётся на месте. Заголовок открытой карточки можно поставить снизу или скрыть — это отдельно, в настройках этой папки.\n"
                         + "Долгое нажатие на значок внутри открытой папки вызывает штатное меню правки OnePlus. Пока замок закрыт, вместо этого всплывает замок.\n"
-                        + "Своя иконка и своё имя — кнопки в папке и в «Иконки приложений». Своё имя участвует в алфавитной сортировке меню. В «Недавних» и вне лаунчера остаётся системное: модуль не выходит за его процесс.\n"
+                        + "Своя иконка и своё имя — кнопки в папке и в «Иконки и имена». Своё имя участвует в алфавитной сортировке меню. В «Недавних» и вне лаунчера остаётся системное: модуль не выходит за его процесс.\n"
                         + "Размытие фона и анимация — в настройках конкретной папки. Карточка снова плотная. Оттенок фона вокруг — кружки выше.\n"
                         + "Замок на экране сам не висит. Он появляется только если удержать значок, пока защита включена. Удержи замок — правки открыты до следующей блокировки экрана.\n"
                         + "Несколько доков не делаю: подмена сетки лаунчера его роняет, а слой сверху — не подмена.\n"
                         + "Если в лаунчере алфавит, своё имя из модуля встаёт на свою букву. По частоте и по дате установки порядок приложений не ломается, папки всё равно встают по имени.\n"
-                        + "Приложения рабочего профиля в списке выбора не показываются.",
+                        + "Приложения рабочего профиля в списке выбора не показываются: их пользователь в этом списке не виден.",
                 13, Ui.MUTED);
         page.addView(help);
 
@@ -149,15 +149,25 @@ public class SettingsActivity extends Activity {
         setContentView(Ui.centered(this, scroll));
     }
 
-    /** Подпись внизу экрана: имя, номер из манифеста, ссылка, автор. */
+    /** Один блок внизу: раздел, имя с номером, ссылка, автор. По центру. */
     private void addFooter(LinearLayout page) {
         View line = new View(this);
         line.setBackgroundColor(Ui.LINE);
         LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Ui.dp(this, 1)));
         lineLp.topMargin = Ui.dp(this, 28);
-        lineLp.bottomMargin = Ui.dp(this, 16);
+        lineLp.bottomMargin = Ui.dp(this, 8);
         page.addView(line, lineLp);
+
+        LinearLayout card = Ui.column(this);
+        card.setGravity(Gravity.CENTER_HORIZONTAL);
+        int pad = Ui.dp(this, 16);
+        card.setPadding(pad, pad, pad, pad);
+        card.setBackground(Ui.plate(Ui.CARD, Ui.dp(this, 16), Ui.dp(this, 1), Ui.LINE));
+
+        TextView section = Ui.text(this, "О приложении", 13, Ui.MUTED);
+        section.setGravity(Gravity.CENTER);
+        card.addView(section, Ui.matchWrap());
 
         String version = "1.00";
         try {
@@ -167,13 +177,20 @@ public class SettingsActivity extends Activity {
             }
         } catch (Throwable ignored) {
         }
-        page.addView(Ui.text(this, "Папки в меню · " + version, 16, Ui.TEXT));
+        TextView name = Ui.text(this, "Папки в меню · " + version, 16, Ui.TEXT);
+        name.setGravity(Gravity.CENTER);
+        name.setPadding(0, Ui.dp(this, 8), 0, 0);
+        card.addView(name, Ui.matchWrap());
 
         LinearLayout linkRow = new LinearLayout(this);
         linkRow.setOrientation(LinearLayout.HORIZONTAL);
+        linkRow.setGravity(Gravity.CENTER);
         linkRow.setPadding(0, Ui.dp(this, 6), 0, 0);
-        linkRow.addView(Ui.text(this, "Ссылка: ", 14, Ui.MUTED));
+        TextView linkLabel = Ui.text(this, "Ссылка: ", 14, Ui.MUTED);
+        linkLabel.setGravity(Gravity.CENTER);
+        linkRow.addView(linkLabel);
         TextView github = Ui.text(this, "GitHub", 14, Ui.ACCENT);
+        github.setGravity(Gravity.CENTER);
         github.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -188,11 +205,15 @@ public class SettingsActivity extends Activity {
             }
         });
         linkRow.addView(github);
-        page.addView(linkRow, Ui.matchWrap());
+        card.addView(linkRow, Ui.matchWrap());
 
         TextView author = Ui.text(this, "Автор: Константин Смирнов", 14, Ui.MUTED);
-        author.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 12));
-        page.addView(author);
+        author.setGravity(Gravity.CENTER);
+        author.setPadding(0, Ui.dp(this, 4), 0, 0);
+        card.addView(author, Ui.matchWrap());
+
+        LinearLayout.LayoutParams cardLp = Ui.matchWrap(8, this);
+        page.addView(card, cardLp);
     }
 
     @Override
@@ -217,7 +238,9 @@ public class SettingsActivity extends Activity {
 
         LinearLayout texts = Ui.column(this);
         texts.addView(Ui.text(this, "Прятать приложения из меню", 16, Ui.TEXT));
-        TextView hint = Ui.text(this, "Они остаются внутри папки и в подсказках не дублируются.", 12, Ui.MUTED);
+        TextView hint = Ui.text(this,
+                "Приложения, которые уже лежат в папке, пропадают из общего списка, чтобы не висеть дважды. Внутри папки они остаются. Поиск и подсказки их тоже не дублируют.",
+                12, Ui.MUTED);
         hint.setPadding(0, Ui.dp(this, 2), Ui.dp(this, 8), 0);
         texts.addView(hint);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -276,7 +299,9 @@ public class SettingsActivity extends Activity {
     private void fillFolders() {
         folderBox.removeAllViews();
         if (cfg.folders.isEmpty()) {
-            TextView empty = Ui.text(this, "Пока пусто. Новая папка появится в меню на свою букву.", 14, Ui.MUTED);
+            TextView empty = Ui.text(this,
+                    "Папок пока нет. Новая появится в меню на букву своего названия, среди приложений, а не отдельной кучей сверху.",
+                    14, Ui.MUTED);
             empty.setPadding(0, 0, 0, Ui.dp(this, 8));
             folderBox.addView(empty);
             return;
@@ -396,7 +421,7 @@ public class SettingsActivity extends Activity {
         LinearLayout texts = Ui.column(this);
         texts.addView(Ui.text(this, "Заблокировать стол и меню", 16, Ui.TEXT));
         TextView hint = Ui.text(this,
-                "Долгое нажатие не двигает значки. Замок сам на экране не висит: он всплывает у значка, который удержали. Удержи замок — правки открыты до следующей блокировки экрана.",
+                "Пока включено, долгое нажатие не двигает значки на столе и в меню. Постоянного замка на экране нет: он появляется только у того значка, который удержали. Удержи сам замок — правки открыты до следующей блокировки экрана.",
                 12, Ui.MUTED);
         hint.setPadding(0, Ui.dp(this, 2), Ui.dp(this, 8), 0);
         texts.addView(hint);
