@@ -37,6 +37,8 @@ public final class ConfigStore {
      * 0 нет, 1 светлый, 2 серый, 3 тёмный, 4 почти чёрный.
      */
     public int scrim = 0;
+    /** Значок модуля в меню приложений. Выключено — алиас без категории лаунчера. */
+    public boolean showIcon = true;
     public final List<Folder> folders = new ArrayList<Folder>();
     /** Ключ приложения (flatten#serial) → своя иконка. */
     public final Map<String, IconRef> appIcons = new LinkedHashMap<String, IconRef>();
@@ -142,6 +144,7 @@ public final class ConfigStore {
             cfg.hideMembers = o.optBoolean("hideMembers", true);
             cfg.columns = clampGlobal(o.optInt("columns", 0));
             cfg.lockDesktop = o.optBoolean("lockDesktop", false);
+            cfg.showIcon = o.optBoolean("showIcon", true);
             if (o.has("scrim")) {
                 cfg.scrim = clampScrim(o.optInt("scrim", 0));
             } else if (o.optBoolean("grayScrim", false)) {
@@ -251,6 +254,7 @@ public final class ConfigStore {
             o.put("hideMembers", hideMembers);
             o.put("columns", clampGlobal(columns));
             o.put("lockDesktop", lockDesktop);
+            o.put("showIcon", showIcon);
             o.put("scrim", clampScrim(scrim));
             o.put("grayScrim", scrim > 0);
             o.put("docksEnabled", docksEnabled);

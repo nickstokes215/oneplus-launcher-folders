@@ -2,6 +2,7 @@ package ru.nickstokes215.folders1plus;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ComponentName;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
@@ -29,6 +30,7 @@ public class SettingsActivity extends Activity {
     private LinearLayout folderBox;
     private LinearLayout columnBox;
     private Switch lockSwitch;
+    private Switch iconSwitch;
     private LinearLayout scrimBox;
     private boolean updating;
 
@@ -114,6 +116,9 @@ public class SettingsActivity extends Activity {
         scrimBox.setPadding(0, Ui.dp(this, 8), 0, 0);
         page.addView(scrimBox, Ui.matchWrap());
         rebuildScrim();
+
+        page.addView(Ui.label(this, "ИКОНКА МОДУЛЯ"));
+        page.addView(iconCard());
 
         page.addView(Ui.label(this, "КАК ВКЛЮЧИТЬ"));
         TextView help = Ui.text(this,
@@ -222,6 +227,7 @@ public class SettingsActivity extends Activity {
         cfg = ConfigStore.load(this);
         rebuildColumns();
         syncLock();
+        syncIcon();
         rebuildScrim();
         fillFolders();
     }
@@ -441,6 +447,96 @@ public class SettingsActivity extends Activity {
         row.addView(lockSwitch);
         card.addView(row);
         return card;
+    }
+
+    /** Значок «Папки в меню» в меню приложений. Сам экран из LSPosed остаётся. */
+    private View iconCard() {
+        LinearLayout card = Ui.column(this);
+        int p = Ui.dp(this, 14);
+        card.setPadding(p, p, p, p);
+        card.setBackground(Ui.plate(Ui.CARD, Ui.dp(this, 16), Ui.dp(this, 1), Ui.LINE));
+
+        LinearLayout row = new LinearLayout(this);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout texts = Ui.column(this);
+        texts.addView(Ui.text(this, "Отображать иконку", 16, Ui.TEXT));
+        TextView hint = Ui.text(this,
+                "Включено — значок есть в меню приложений. Выключено — значка нет, этот экран открывается из LSPosed. Лаунчер перезапустится сразу после переключения.",
+                12, Ui.MUTED);
+        hint.setPadding(0, Ui.dp(this, 2), Ui.dp(this, 8), 0);
+        texts.addView(hint);
+        row.addView(texts, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        iconSwitch = new Switch(this);
+        iconSwitch.setChecked(iconShown());
+        iconSwitch.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                if (updating) {
+                    return;
+                }
+                applyIcon(isChecked);
+            }
+        });
+        row.addView(iconSwitch);
+        card.addView(row);
+        return card;
+    }
+
+    private ComponentName iconAlias() {
+        return new ComponentName(getPackageName(), getPackageName() + ".LauncherIcon");
+    }
+
+    /**
+     * Состояние компонента. 0 — как в манифесте (алиас включён), 1 — включён, 2 — выключен.
+     * Методы PackageManager зовутся отражением: в сборке нет полного каркаса Android.
+     */
+    private boolean iconShown() {
+        try {
+            Object pm = getPackageManager();
+            Object state = pm.getClass()
+                    .getMethod("getComponentEnabledSetting", ComponentName.class)
+                    .invoke(pm, iconAlias());
+            int n = ((Integer) state).intValue();
+            return n == 0 || n == 1;
+        } catch (Throwable ignored) {
+            return true;
+        }
+    }
+
+    private void applyIcon(boolean show) {
+        try {
+            Object pm = getPackageManager();
+            pm.getClass()
+                    .getMethod("setComponentEnabledSetting", ComponentName.class, int.class, int.class)
+                    .invoke(pm, iconAlias(), show ? 1 : 2, 1);
+        } catch (Throwable t) {
+            syncIcon();
+            String why = t.getMessage() == null ? t.getClass().getSimpleName() : t.getMessage();
+            new AlertDialog.Builder(this)
+                    .setTitle("Не вышло")
+                    .setMessage("Не удалось переключить значок. " + why)
+                    .setPositiveButton("Понятно", null)
+                    .show();
+            return;
+        }
+        cfg.showIcon = show;
+        persist();
+        restartLauncher();
+    }
+
+    private void syncIcon() {
+        if (iconSwitch == null) {
+            return;
+        }
+        updating = true;
+        boolean shown = iconShown();
+        iconSwitch.setChecked(shown);
+        updating = false;
+        if (cfg != null && cfg.showIcon != shown) {
+            cfg.showIcon = shown;
+            persist();
+        }
     }
 
     private void rebuildScrim() {
